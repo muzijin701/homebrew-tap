@@ -1,20 +1,20 @@
 class MatlabShell < Formula
   desc "Interactive terminal MATLAB CLI (msh / matlab-shell)"
   homepage "https://github.com/muzijin701/matlab-shell"
-  version "0.1.1"
+  version "0.2.1"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/muzijin701/matlab-shell/releases/download/v0.1.1/matlab-shell-0.1.1-macos-arm64.tar.gz"
-      sha256 "a2f8020fbdf2197a0672b0cef7833b91b07abb5a9d509b56abe51926ac40cab2"
+      url "https://github.com/muzijin701/matlab-shell/releases/download/v0.2.1/matlab-shell-0.2.1-macos-arm64.tar.gz"
+      sha256 "cd25b99fd42d8de17e0d802a45346cc94873cccb76c09b1a186747562b082110"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/muzijin701/matlab-shell/releases/download/v0.1.1/matlab-shell-0.1.1-linux-x86_64.tar.gz"
-      sha256 "137c120e4f52c8532d2f0b59f4a3c7c2bc91469b225fa5a20c57532b8312d30e"
+      url "https://github.com/muzijin701/matlab-shell/releases/download/v0.2.1/matlab-shell-0.2.1-linux-x86_64.tar.gz"
+      sha256 "27615223b3507300bffde2d745668e69eb2f0b2262600c5aef0a1f4ba6059c65"
     end
   end
 
