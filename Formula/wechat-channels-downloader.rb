@@ -28,21 +28,20 @@ class WechatChannelsDownloader < Formula
   end
 
   def post_install
-    base_dir = var/"wechat-channels-downloader"
     %w[data downloads].each do |dir_name|
-      target = base_dir/dir_name
-      target.mkpath
-      link_path = libexec/dir_name
-      rm_rf link_path if link_path.exist? || link_path.symlink?
-      link_path.make_symlink target
+      path = libexec/dir_name
+      rm_rf path if path.exist? || path.symlink?
     end
   end
 
   def caveats
     <<~EOS
-      Persistent login state and downloaded files are stored in:
+      Login state and downloads are stored in:
+        ~/.wechat-channels-downloader
+      Existing Homebrew data remains in:
         #{var}/wechat-channels-downloader/data
         #{var}/wechat-channels-downloader/downloads
+      Copy any data you want to keep manually; it is not migrated automatically.
       Run `wechat-channels-downloader` (or `wcd`) in Terminal.
       On macOS (unsigned build), you can also launch the app bundle via:
         open #{opt_libexec}/wechat-channels-downloader.app
@@ -52,5 +51,10 @@ class WechatChannelsDownloader < Formula
   test do
     assert_predicate bin/"wechat-channels-downloader", :executable?
     assert_predicate bin/"wcd", :executable?
+    %w[data downloads].each do |dir_name|
+      path = libexec/dir_name
+      refute_predicate path, :exist?
+      refute_predicate path, :symlink?
+    end
   end
 end
