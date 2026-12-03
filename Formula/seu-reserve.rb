@@ -7,20 +7,24 @@ class SeuReserve < Formula
   on_macos do
     on_arm do
       url "https://github.com/muzijin701/seu-lecture-reserve-http/releases/download/v0.1.1/seu-reserve-0.1.1-macos-arm64.tar.gz"
-      sha256 "cf5c91630e4c8efb518b7325c6b4750d0b165e1333630984f1cc7056c749b152"
+      sha256 "87cb392e3bd329f6d3ec00864b3aa4f788d7986d895eabef6ad078bc388635e3"
     end
   end
 
   on_linux do
     on_intel do
       url "https://github.com/muzijin701/seu-lecture-reserve-http/releases/download/v0.1.1/seu-reserve-0.1.1-linux-x86_64.tar.gz"
-      sha256 "765f4e15455c1e1df62ec723b768596c45b51d4b10309e1a408b3c4fb5617794"
+      sha256 "66a098e9aebc9ff4ac2623b275936f268c7df78f2c69397c92374df1b6952902"
     end
   end
 
   def install
     # Keep Homebrew installs clean in ~/.seu-reserve rather than inside Cellar.
-    rm_rf "data"
+    # Remove only the empty directory shipped for portable mode.
+    if File.exist?("data") || File.symlink?("data")
+      odie "Expected an ordinary bundled data directory" unless File.directory?("data") && !File.symlink?("data")
+      Dir.rmdir("data")
+    end
     libexec.install Dir["*"]
     bin.install_symlink libexec/"seu-reserve"
   end

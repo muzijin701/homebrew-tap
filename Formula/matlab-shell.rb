@@ -7,19 +7,23 @@ class MatlabShell < Formula
   on_macos do
     on_arm do
       url "https://github.com/muzijin701/matlab-shell/releases/download/v0.3.1/matlab-shell-0.3.1-macos-arm64.tar.gz"
-      sha256 "f37ebbea84b52418f0de57482cac836652e7151ede51d2c3512779d99b60f151"
+      sha256 "a54d79c9afd86cf2100f9a622433f77429d581b71c8189de7cb402604fe8abe1"
     end
   end
 
   on_linux do
     on_intel do
       url "https://github.com/muzijin701/matlab-shell/releases/download/v0.3.1/matlab-shell-0.3.1-linux-x86_64.tar.gz"
-      sha256 "4251e8e97b569cf41d916d08560f8946d33d597084fa0eb731d44ad3d455c048"
+      sha256 "bb90426aa02abe02e629c0dcc98700d5164373e43dd8a80178298314b093142b"
     end
   end
 
   def install
-    rm_rf "data"
+    # Remove only the empty directory shipped for portable mode.
+    if File.exist?("data") || File.symlink?("data")
+      odie "Expected an ordinary bundled data directory" unless File.directory?("data") && !File.symlink?("data")
+      Dir.rmdir("data")
+    end
     libexec.install Dir["*"]
     bin.install_symlink libexec/"msh"
     bin.install_symlink libexec/"matlab-shell"

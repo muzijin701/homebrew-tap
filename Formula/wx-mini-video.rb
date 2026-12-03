@@ -3,13 +3,17 @@ class WxMiniVideo < Formula
   homepage "https://github.com/muzijin701/wx-mini-video"
   url "https://github.com/muzijin701/wx-mini-video/releases/download/v0.3.1/wx-mini-video-0.3.1-macos-universal-unsigned.zip"
   version "0.3.1"
-  sha256 "f486e024929416bc0cf2793cdc9f8cd56bbfa9ecd870640df60e651b3fcedc4a"
+  sha256 "5887428868c771fb99f141e5fed8c1fa6cc28eee496699cbd0c454f6dde2db16"
   license :cannot_represent
 
   depends_on :macos
 
   def install
-    rm_rf "data"
+    # Remove only the empty directory shipped for portable mode.
+    if File.exist?("data") || File.symlink?("data")
+      odie "Expected an ordinary bundled data directory" unless File.directory?("data") && !File.symlink?("data")
+      Dir.rmdir("data")
+    end
     libexec.install Dir["*"]
     bin.install_symlink libexec/"wx-mini-video.app/Contents/MacOS/wx-mini-video"
     bin.install_symlink libexec/"wx-mini-video.app/Contents/MacOS/wx-mini-video" => "wxmv"

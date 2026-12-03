@@ -17,3 +17,7 @@ brew install <formula>
 - [`wx-mini-video`](https://github.com/muzijin701/wx-mini-video): WeChat Mini Program media sniffer and downloader TUI (`wxmv` / `wx-mini-video`, macOS universal preview)
 - [`wechat-channels-downloader`](https://github.com/muzijin701/wechat-channels-downloader): WeChat Channels video and image post downloader TUI (`wcd` / `wechat-channels-downloader`, macOS & Linux x86_64)
 - [`seu-reserve`](https://github.com/muzijin701/seu-lecture-reserve-http): SEU lecture reservation web console (`seu-reserve`, macOS Apple Silicon & Linux x86_64)
+
+## Package updates
+
+Update the formula only after the upstream GitHub Release is public. Use the matching release asset, verify its SHA-256, and keep any upgrade or data-migration notes. Package updates must not remove user data.
