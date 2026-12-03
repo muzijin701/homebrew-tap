@@ -22,16 +22,10 @@ class WechatChannelsDownloader < Formula
   end
 
   def install
+    rm_rf "data"
     libexec.install Dir["*"]
     bin.install_symlink libexec/"wechat-channels-downloader"
     bin.install_symlink libexec/"wechat-channels-downloader" => "wcd"
-  end
-
-  def post_install
-    %w[data downloads].each do |dir_name|
-      path = libexec/dir_name
-      rm_rf path if path.exist? || path.symlink?
-    end
   end
 
   def caveats

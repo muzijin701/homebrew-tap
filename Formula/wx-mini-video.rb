@@ -9,7 +9,8 @@ class WxMiniVideo < Formula
   depends_on :macos
 
   def install
-    libexec.install(Dir["*"] - ["data"])
+    rm_rf "data"
+    libexec.install Dir["*"]
     bin.install_symlink libexec/"wx-mini-video.app/Contents/MacOS/wx-mini-video"
     bin.install_symlink libexec/"wx-mini-video.app/Contents/MacOS/wx-mini-video" => "wxmv"
   end
