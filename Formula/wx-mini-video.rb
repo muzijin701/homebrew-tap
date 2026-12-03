@@ -19,17 +19,6 @@ class WxMiniVideo < Formula
     bin.install_symlink libexec/"wx-mini-video.app/Contents/MacOS/wx-mini-video" => "wxmv"
   end
 
-  def caveats
-    <<~EOS
-      wx-mini-video macOS build is currently unsigned (preview).
-      Configuration, certificates, logs and downloads are stored in ~/.wx-mini-video.
-      After upgrading from v0.2.1 or earlier, reapply your settings in config.json
-      and follow the prompts to trust the new local root CA.
-      Run `wx-mini-video` (or `wxmv`) in Terminal, or open the app bundle:
-        open #{opt_libexec}/wx-mini-video.app
-    EOS
-  end
-
   test do
     assert_predicate bin/"wx-mini-video", :executable?
     assert_predicate bin/"wxmv", :executable?

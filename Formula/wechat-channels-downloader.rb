@@ -32,21 +32,6 @@ class WechatChannelsDownloader < Formula
     bin.install_symlink libexec/"wechat-channels-downloader" => "wcd"
   end
 
-  def caveats
-    <<~EOS
-      Login state and downloads are stored in:
-        ~/.wechat-channels-downloader
-      Existing Homebrew data remains in:
-        #{var}/wechat-channels-downloader/data
-        #{var}/wechat-channels-downloader/downloads
-      Copy any data you want to keep manually; it is not migrated automatically.
-      Migration guide: https://github.com/muzijin701/wechat-channels-downloader/blob/main/docs/upgrade.en.md
-      Run `wechat-channels-downloader` (or `wcd`) in Terminal.
-      On macOS (unsigned build), you can also launch the app bundle via:
-        open #{opt_libexec}/wechat-channels-downloader.app
-    EOS
-  end
-
   test do
     assert_predicate bin/"wechat-channels-downloader", :executable?
     assert_predicate bin/"wcd", :executable?
