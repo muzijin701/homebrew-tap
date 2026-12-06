@@ -1,9 +1,9 @@
 class WxMiniVideo < Formula
   desc "WeChat Mini Program media sniffer and downloader TUI (macOS preview)"
   homepage "https://github.com/muzijin701/wx-mini-video"
-  url "https://github.com/muzijin701/wx-mini-video/releases/download/v1.0.0/wx-mini-video-1.0.0-macos-universal-unsigned.zip"
-  version "1.0.0"
-  sha256 "10fe5979cdad94d7b47ab915f55ed78ebbf420de6fe76d4b01adfc7724ee8858"
+  url "https://github.com/muzijin701/wx-mini-video/releases/download/v1.0.1/wx-mini-video-1.0.1-macos-universal-unsigned.zip"
+  version "1.0.1"
+  sha256 "c7d7bab7fa2b5e7c02fb9b41d55c249b7d497148f7dce346227a7e02a2635217"
   license "MIT"
 
   depends_on :macos
