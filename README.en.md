@@ -1,6 +1,6 @@
-[中文](README.md)
-
 # homebrew-tap
+
+[简体中文](README.md)
 
 Personal [Homebrew](https://brew.sh/) tap by [muzijin701](https://github.com/muzijin701).
 

@@ -29,7 +29,16 @@ class SeuReserve < Formula
     bin.install_symlink libexec/"seu-reserve"
   end
 
+  def caveats
+    <<~EOS
+      Data is stored in ~/.seu-reserve/.
+      The old .env and state/ are incompatible. Back up your data directory before upgrading.
+    EOS
+  end
+
   test do
     assert_match version.to_s, shell_output("#{bin}/seu-reserve --version")
+    refute_predicate libexec/"data", :exist?
+    refute_predicate libexec/"data", :symlink?
   end
 end

@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "${{ github.workflow }}-${{ github.ref }}"
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Formula syntax
+        shell: bash
+        run: |
+          for formula in Formula/*.rb; do
+            ruby -c "$formula"
+          done
+      - name: Check Formula metadata and README links
+        run: python3 scripts/check_tap.py

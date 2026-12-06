@@ -29,7 +29,18 @@ class MatlabShell < Formula
     bin.install_symlink libexec/"matlab-shell"
   end
 
+  def caveats
+    <<~EOS
+      Data is stored in ~/.matlab-shell/.
+      MATLAB R2023b or later must be installed locally.
+      For upgrades from v0.2.1 or earlier, see
+        https://github.com/muzijin701/matlab-shell/blob/main/docs/user-guide.en.md#upgrading-older-versions
+    EOS
+  end
+
   test do
     assert_match version.to_s, shell_output("#{bin}/msh --version")
+    refute_predicate libexec/"data", :exist?
+    refute_predicate libexec/"data", :symlink?
   end
 end

@@ -19,9 +19,20 @@ class WxMiniVideo < Formula
     bin.install_symlink libexec/"wx-mini-video.app/Contents/MacOS/wx-mini-video" => "wxmv"
   end
 
+  def caveats
+    <<~EOS
+      This is an unsigned macOS preview. If macOS blocks it, see
+        https://github.com/muzijin701/wx-mini-video/blob/main/docs/macos-usage.en.md
+      Data is stored in ~/.wx-mini-video/.
+      When upgrading from v0.2.1 or earlier, migrate your configuration manually
+      and trust the certificate again.
+    EOS
+  end
+
   test do
     assert_predicate bin/"wx-mini-video", :executable?
     assert_predicate bin/"wxmv", :executable?
     refute_predicate libexec/"data", :exist?
+    refute_predicate libexec/"data", :symlink?
   end
 end

@@ -1,6 +1,6 @@
-[English](README.en.md)
-
 # homebrew-tap
+
+[English](README.en.md)
 
 [muzijin701](https://github.com/muzijin701) 的个人 [Homebrew](https://brew.sh/) 软件源。
 

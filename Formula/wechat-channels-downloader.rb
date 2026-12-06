@@ -1,7 +1,8 @@
 class WechatChannelsDownloader < Formula
-  desc "Portable TUI for downloading WeChat Channels videos and image posts"
+  desc "WeChat Channels video and image post downloader TUI"
   homepage "https://github.com/muzijin701/wechat-channels-downloader"
   version "0.2.1"
+  license :cannot_represent
 
   on_macos do
     on_arm do
@@ -32,13 +33,20 @@ class WechatChannelsDownloader < Formula
     bin.install_symlink libexec/"wechat-channels-downloader" => "wcd"
   end
 
+  def caveats
+    <<~EOS
+      Data is stored in ~/.wechat-channels-downloader/.
+      For upgrades from v0.2.0 or earlier, see
+        https://github.com/muzijin701/wechat-channels-downloader/blob/main/docs/upgrade.en.md
+    EOS
+  end
+
   test do
     assert_predicate bin/"wechat-channels-downloader", :executable?
     assert_predicate bin/"wcd", :executable?
-    %w[data downloads].each do |dir_name|
-      path = libexec/dir_name
-      refute_predicate path, :exist?
-      refute_predicate path, :symlink?
-    end
+    refute_predicate libexec/"data", :exist?
+    refute_predicate libexec/"data", :symlink?
+    refute_predicate libexec/"downloads", :exist?
+    refute_predicate libexec/"downloads", :symlink?
   end
 end
