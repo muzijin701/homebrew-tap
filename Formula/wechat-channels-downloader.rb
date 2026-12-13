@@ -1,33 +1,28 @@
 class WechatChannelsDownloader < Formula
   desc "WeChat Channels video and image post downloader TUI"
   homepage "https://github.com/muzijin701/wechat-channels-downloader"
-  version "0.2.1"
+  version "0.3.0"
   license :cannot_represent
 
   on_macos do
     on_arm do
-      url "https://github.com/muzijin701/wechat-channels-downloader/releases/download/v0.2.1/wechat-channels-downloader-0.2.1-macos-arm64.tar.gz"
-      sha256 "bdf8dd354f257159160516ef8068407f5dac5c96b3d3a1c5c6309101e0346af7"
+      url "https://github.com/muzijin701/wechat-channels-downloader/releases/download/v0.3.0/wechat-channels-downloader-0.3.0-macos-arm64.tar.gz"
+      sha256 "fe331204135cf00321ccca243300878da844501d791393190e88767836608002"
     end
     on_intel do
-      url "https://github.com/muzijin701/wechat-channels-downloader/releases/download/v0.2.1/wechat-channels-downloader-0.2.1-macos-x86_64.tar.gz"
-      sha256 "933f94a7731a90441be7a46ef2e01aaac58f7fda3d67feed83c0f85de2e408ed"
+      url "https://github.com/muzijin701/wechat-channels-downloader/releases/download/v0.3.0/wechat-channels-downloader-0.3.0-macos-x86_64.tar.gz"
+      sha256 "e4855052f411e67f19c6288ff0b4b0d38570b0d0175163529d8c68eda38e97c9"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/muzijin701/wechat-channels-downloader/releases/download/v0.2.1/wechat-channels-downloader-0.2.1-linux-x86_64.tar.gz"
-      sha256 "f007ddfdf9896be8da5e282e724157092d1d3ef264dc6b2c627f2d98a3726878"
+      url "https://github.com/muzijin701/wechat-channels-downloader/releases/download/v0.3.0/wechat-channels-downloader-0.3.0-linux-x86_64.tar.gz"
+      sha256 "ba3da2a93a5e0256d61672a7448fb59d3c1d0f34acfd16e88b5820d3ee3eb5c8"
     end
   end
 
   def install
-    # Remove only the empty directory shipped for portable mode.
-    if File.exist?("data") || File.symlink?("data")
-      odie "Expected an ordinary bundled data directory" unless File.directory?("data") && !File.symlink?("data")
-      Dir.rmdir("data")
-    end
     libexec.install Dir["*"]
     bin.install_symlink libexec/"wechat-channels-downloader"
     bin.install_symlink libexec/"wechat-channels-downloader" => "wcd"
@@ -35,8 +30,9 @@ class WechatChannelsDownloader < Formula
 
   def caveats
     <<~EOS
-      Data is stored in ~/.wechat-channels-downloader/.
-      For upgrades from v0.2.0 or earlier, see
+      Data is stored in ~/.wechat-channels-downloader/ by default (override with --data-dir <path>; inspect with wcd --paths).
+      Existing config.json v1 upgrades in place automatically on startup.
+      If migrating from a legacy portable data/ folder, see
         https://github.com/muzijin701/wechat-channels-downloader/blob/main/docs/upgrade.en.md
     EOS
   end
@@ -44,6 +40,8 @@ class WechatChannelsDownloader < Formula
   test do
     assert_predicate bin/"wechat-channels-downloader", :executable?
     assert_predicate bin/"wcd", :executable?
+    assert_match version.to_s, shell_output("#{bin}/wcd --version")
+    assert_match ".wechat-channels-downloader", shell_output("#{bin}/wcd --paths")
     refute_predicate libexec/"data", :exist?
     refute_predicate libexec/"data", :symlink?
     refute_predicate libexec/"downloads", :exist?

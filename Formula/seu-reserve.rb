@@ -1,43 +1,44 @@
 class SeuReserve < Formula
   desc "SEU lecture reservation console (seu-reserve)"
   homepage "https://github.com/muzijin701/seu-lecture-reserve-http"
-  version "0.1.1"
+  version "0.2.0"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/muzijin701/seu-lecture-reserve-http/releases/download/v0.1.1/seu-reserve-0.1.1-macos-arm64.tar.gz"
-      sha256 "87cb392e3bd329f6d3ec00864b3aa4f788d7986d895eabef6ad078bc388635e3"
+      url "https://github.com/muzijin701/seu-lecture-reserve-http/releases/download/v0.2.0/seu-reserve-0.2.0-macos-arm64.tar.gz"
+      sha256 "1eb81cc9db540874b274a82db8c1c91889d08de734475f967d448d7a004bff6d"
     end
   end
 
   on_linux do
+    on_arm do
+      url "https://github.com/muzijin701/seu-lecture-reserve-http/releases/download/v0.2.0/seu-reserve-0.2.0-linux-arm64.tar.gz"
+      sha256 "50c41048e31ee7480ba8a84f68f6826d65ca18094064c4b69ed7aa14f2e8b355"
+    end
     on_intel do
-      url "https://github.com/muzijin701/seu-lecture-reserve-http/releases/download/v0.1.1/seu-reserve-0.1.1-linux-x86_64.tar.gz"
-      sha256 "66a098e9aebc9ff4ac2623b275936f268c7df78f2c69397c92374df1b6952902"
+      url "https://github.com/muzijin701/seu-lecture-reserve-http/releases/download/v0.2.0/seu-reserve-0.2.0-linux-x86_64.tar.gz"
+      sha256 "a8350a60429eb2dd2aab99dce39f604e8ae0aeefbc5d8126901c441fe1641c30"
     end
   end
 
   def install
-    # Keep Homebrew installs clean in ~/.seu-reserve rather than inside Cellar.
-    # Remove only the empty directory shipped for portable mode.
-    if File.exist?("data") || File.symlink?("data")
-      odie "Expected an ordinary bundled data directory" unless File.directory?("data") && !File.symlink?("data")
-      Dir.rmdir("data")
-    end
     libexec.install Dir["*"]
     bin.install_symlink libexec/"seu-reserve"
   end
 
   def caveats
     <<~EOS
-      Data is stored in ~/.seu-reserve/.
-      The old .env and state/ are incompatible. Back up your data directory before upgrading.
+      Data is stored in ~/.seu-reserve/ by default (override with --data-dir <path>; inspect with seu-reserve --paths).
+      Existing config.json v1 upgrades in place automatically on startup.
+      If migrating from a legacy portable data/ folder, see
+        https://github.com/muzijin701/seu-lecture-reserve-http/blob/main/docs/user-guide.en.md
     EOS
   end
 
   test do
     assert_match version.to_s, shell_output("#{bin}/seu-reserve --version")
+    assert_match ".seu-reserve", shell_output("#{bin}/seu-reserve --paths")
     refute_predicate libexec/"data", :exist?
     refute_predicate libexec/"data", :symlink?
   end

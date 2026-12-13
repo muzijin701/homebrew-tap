@@ -1,19 +1,14 @@
 class WxMiniVideo < Formula
   desc "WeChat Mini Program media sniffer and downloader TUI (macOS preview)"
   homepage "https://github.com/muzijin701/wx-mini-video"
-  url "https://github.com/muzijin701/wx-mini-video/releases/download/v1.0.1/wx-mini-video-1.0.1-macos-universal-unsigned.zip"
-  version "1.0.1"
-  sha256 "c7d7bab7fa2b5e7c02fb9b41d55c249b7d497148f7dce346227a7e02a2635217"
+  url "https://github.com/muzijin701/wx-mini-video/releases/download/v2.0.0/wx-mini-video-2.0.0-macos-universal-unsigned.zip"
+  version "2.0.0"
+  sha256 "1ec0af726ee294faa4de4afe6d8bad2058e33b16e3183074279f7447d1ceb5b6"
   license "MIT"
 
   depends_on :macos
 
   def install
-    # Remove only the empty directory shipped for portable mode.
-    if File.exist?("data") || File.symlink?("data")
-      odie "Expected an ordinary bundled data directory" unless File.directory?("data") && !File.symlink?("data")
-      Dir.rmdir("data")
-    end
     libexec.install Dir["*"]
     bin.install_symlink libexec/"wx-mini-video.app/Contents/MacOS/wx-mini-video"
     bin.install_symlink libexec/"wx-mini-video.app/Contents/MacOS/wx-mini-video" => "wxmv"
@@ -23,15 +18,18 @@ class WxMiniVideo < Formula
     <<~EOS
       This is an unsigned macOS preview. If macOS blocks it, see
         https://github.com/muzijin701/wx-mini-video/blob/main/docs/macos-usage.en.md
-      Data is stored in ~/.wx-mini-video/.
-      When upgrading from v0.2.1 or earlier, migrate your configuration manually
-      and trust the certificate again.
+      Data is stored in ~/.wx-mini-video/ by default (override with --data-dir <path>; inspect with wxmv --paths).
+      Existing config.json v1 upgrades in place automatically on startup. Relative download.dir paths now anchor to the active data directory.
+      If migrating from a legacy portable data/ folder, copy files manually; see
+        https://github.com/muzijin701/wx-mini-video/blob/main/docs/user-guide.en.md
     EOS
   end
 
   test do
     assert_predicate bin/"wx-mini-video", :executable?
     assert_predicate bin/"wxmv", :executable?
+    assert_match version.to_s, shell_output("#{bin}/wxmv --version")
+    assert_match ".wx-mini-video", shell_output("#{bin}/wxmv --paths")
     refute_predicate libexec/"data", :exist?
     refute_predicate libexec/"data", :symlink?
   end

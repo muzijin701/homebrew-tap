@@ -174,24 +174,20 @@ end
             self.assertIn(f'      url "{base + name}"\n      sha256 "{digest}"', updated)
         self.assertEqual(updated.split("  def install", 1)[1], formula_text.split("  def install", 1)[1])
 
-    def test_check_tap_transition_and_permanent_data_assertions(self):
+    def test_check_tap_permanent_assertions_and_rejects_obsolete_rmdir(self):
         source = self.original
-        without_rmdir = re.sub(r'(?m)^    if File\.exist\?\("data"\).*?^    end\n', "", source, flags=re.DOTALL)
-        self.assertNotIn('Dir.rmdir("data")', without_rmdir)
         with tempfile.TemporaryDirectory() as directory:
             formula = Path(directory) / "matlab-shell.rb"
-            formula.write_text(without_rmdir, encoding="utf-8")
+            formula.write_text(source, encoding="utf-8")
+            self.assertEqual(check_tap.check_formula(formula), [])
+
+            with_rmdir = source.replace('    libexec.install Dir["*"]', '    Dir.rmdir("data")\n    libexec.install Dir["*"]')
+            formula.write_text(with_rmdir, encoding="utf-8")
             self.assertTrue(any('Dir.rmdir("data")' in err for err in check_tap.check_formula(formula)))
-            self.assertEqual(
-                check_tap.check_formula(formula, bundled_data_formulae=check_tap.BUNDLED_DATA_FORMULAE - {"matlab-shell"}),
-                [],
-            )
-            missing_assertion = without_rmdir.replace('    refute_predicate libexec/"data", :symlink?\n', "")
+
+            missing_assertion = source.replace('    refute_predicate libexec/"data", :symlink?\n', "")
             formula.write_text(missing_assertion, encoding="utf-8")
-            errors = check_tap.check_formula(
-                formula, bundled_data_formulae=check_tap.BUNDLED_DATA_FORMULAE - {"matlab-shell"}
-            )
-            self.assertTrue(any("data symlink assertion" in err for err in errors))
+            self.assertTrue(any("data symlink assertion" in err for err in check_tap.check_formula(formula)))
 
 if __name__ == "__main__":
     unittest.main()
