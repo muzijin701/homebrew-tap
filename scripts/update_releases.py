@@ -1,4 +1,4 @@
-"""Update only release version, download URL and SHA-256 in this software source."""
+"""Update only release version, download URL and SHA-256 in Homebrew formulae."""
 
 import argparse
 import hashlib
@@ -93,26 +93,18 @@ def newer_url(url, repo, old, new):
 
 
 def update_text(path, original):
-    is_scoop = path.suffix == ".json"
-    if is_scoop:
-        manifest = json.loads(original)
-        old = manifest["version"]
-        homepage = manifest["homepage"]
-        packages = list(manifest["architecture"].values())
-        current_urls = [item["url"] for item in packages]
-    else:
-        versions = FORMULA_VERSION.findall(original)
-        homepage_lines = re.findall(r'(?m)^  homepage "([^"]+)"$', original)
-        matches = list(FORMULA_ASSET.finditer(original))
-        if (
-            len(versions) != 1 or len(homepage_lines) != 1
-            or len(matches) != len(re.findall(r"(?m)^ +url ", original))
-            or len(matches) != len(re.findall(r"(?m)^ +sha256 ", original))
-        ):
-            raise ValueError("unsupported formula layout")
-        old = versions[0]
-        homepage = homepage_lines[0]
-        current_urls = [match[2] for match in matches]
+    versions = FORMULA_VERSION.findall(original)
+    homepage_lines = re.findall(r'(?m)^  homepage "([^"]+)"$', original)
+    matches = list(FORMULA_ASSET.finditer(original))
+    if (
+        len(versions) != 1 or len(homepage_lines) != 1
+        or len(matches) != len(re.findall(r"(?m)^ +url ", original))
+        or len(matches) != len(re.findall(r"(?m)^ +sha256 ", original))
+    ):
+        raise ValueError("unsupported formula layout")
+    old = versions[0]
+    homepage = homepage_lines[0]
+    current_urls = [match[2] for match in matches]
     project = re.fullmatch(rf"https://github\.com/{OWNER}/([A-Za-z0-9_.-]+)", homepage)
     if not project or not re.fullmatch(VERSION, old) or not current_urls:
         raise ValueError("unsupported upstream, version, or empty package list")
@@ -128,11 +120,6 @@ def update_text(path, original):
         return None
     urls = [newer_url(url, repo, old, new) for url in current_urls]
     hashes = verified_hashes(repo, new, release, urls)
-    if is_scoop:
-        manifest["version"] = new
-        for item, url in zip(packages, urls):
-            item.update(url=url, hash=hashes[url])
-        return json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", new
     updated_urls = dict(zip(current_urls, urls))
 
     def replace_asset(match):
@@ -148,9 +135,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apply", action="store_true", help="Write verified changes; default is read-only.")
     args = parser.parse_args()
-    files = sorted([*ROOT.glob("bucket/*.json"), *ROOT.glob("Formula/*.rb")])
+    files = sorted(ROOT.glob("Formula/*.rb"))
     if not files:
-        parser.error("no manifests or formulae found")
+        parser.error("no formulae found")
     for path in files:
         try:
             result = update_text(path, path.read_text(encoding="utf-8"))
