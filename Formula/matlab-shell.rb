@@ -1,20 +1,20 @@
 class MatlabShell < Formula
   desc "Interactive terminal MATLAB workspace (TUI)"
   homepage "https://github.com/muzijin701/matlab-shell"
-  version "0.4.0"
+  version "0.4.1"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/muzijin701/matlab-shell/releases/download/v0.4.0/matlab-shell-0.4.0-macos-arm64.tar.gz"
-      sha256 "8a9f6009d3c28351ce83c425d0450ef2fc97abf2cb0601dbdc61bf34bf44da92"
+      url "https://github.com/muzijin701/matlab-shell/releases/download/v0.4.1/matlab-shell-0.4.1-macos-arm64.tar.gz"
+      sha256 "eb6ed99c8c0d6f3a63bc6acf148bdef2b4c29c29ad0649e2ed29fdbd1106accc"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/muzijin701/matlab-shell/releases/download/v0.4.0/matlab-shell-0.4.0-linux-x86_64.tar.gz"
-      sha256 "60acf3567894e00be770b54c8a7d238a02176f9b44590d0797739aff6cd5d9e6"
+      url "https://github.com/muzijin701/matlab-shell/releases/download/v0.4.1/matlab-shell-0.4.1-linux-x86_64.tar.gz"
+      sha256 "b33c4d19ae83c2a3b0f08084ffcb57ebb7c1979085f2caf8afd270d4d1dc96aa"
     end
   end
 

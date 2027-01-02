@@ -1,24 +1,24 @@
 class SeuReserve < Formula
   desc "SEU lecture reservation console (seu-reserve)"
   homepage "https://github.com/muzijin701/seu-lecture-reserve-http"
-  version "0.2.0"
+  version "0.2.1"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/muzijin701/seu-lecture-reserve-http/releases/download/v0.2.0/seu-reserve-0.2.0-macos-arm64.tar.gz"
-      sha256 "1eb81cc9db540874b274a82db8c1c91889d08de734475f967d448d7a004bff6d"
+      url "https://github.com/muzijin701/seu-lecture-reserve-http/releases/download/v0.2.1/seu-reserve-0.2.1-macos-arm64.tar.gz"
+      sha256 "46aeb0f72cc046c13af14cb7d43d64cd3fc70d13adc66806c3c783d1c9e9533c"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/muzijin701/seu-lecture-reserve-http/releases/download/v0.2.0/seu-reserve-0.2.0-linux-arm64.tar.gz"
-      sha256 "50c41048e31ee7480ba8a84f68f6826d65ca18094064c4b69ed7aa14f2e8b355"
+      url "https://github.com/muzijin701/seu-lecture-reserve-http/releases/download/v0.2.1/seu-reserve-0.2.1-linux-arm64.tar.gz"
+      sha256 "81b257ece1c42cfcd91eadc98824bdf67bc511123ecbaaf0ade96045aae5340a"
     end
     on_intel do
-      url "https://github.com/muzijin701/seu-lecture-reserve-http/releases/download/v0.2.0/seu-reserve-0.2.0-linux-x86_64.tar.gz"
-      sha256 "a8350a60429eb2dd2aab99dce39f604e8ae0aeefbc5d8126901c441fe1641c30"
+      url "https://github.com/muzijin701/seu-lecture-reserve-http/releases/download/v0.2.1/seu-reserve-0.2.1-linux-x86_64.tar.gz"
+      sha256 "27e444588af056bbead3378820c398c959780f0e500655046d808a6c5fda13cb"
     end
   end
 
