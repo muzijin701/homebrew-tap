@@ -1,24 +1,24 @@
 class WechatChannelsDownloader < Formula
   desc "WeChat Channels video and image post downloader TUI"
   homepage "https://github.com/muzijin701/wechat-channels-downloader"
-  version "0.3.0"
+  version "0.4.0"
   license :cannot_represent
 
   on_macos do
     on_arm do
-      url "https://github.com/muzijin701/wechat-channels-downloader/releases/download/v0.3.0/wechat-channels-downloader-0.3.0-macos-arm64.tar.gz"
-      sha256 "fe331204135cf00321ccca243300878da844501d791393190e88767836608002"
+      url "https://github.com/muzijin701/wechat-channels-downloader/releases/download/v0.4.0/wechat-channels-downloader-0.4.0-macos-arm64.tar.gz"
+      sha256 "a037666e05e770c9ee1731a057610e224ef0c0a598361652db49eefde5290d72"
     end
     on_intel do
-      url "https://github.com/muzijin701/wechat-channels-downloader/releases/download/v0.3.0/wechat-channels-downloader-0.3.0-macos-x86_64.tar.gz"
-      sha256 "e4855052f411e67f19c6288ff0b4b0d38570b0d0175163529d8c68eda38e97c9"
+      url "https://github.com/muzijin701/wechat-channels-downloader/releases/download/v0.4.0/wechat-channels-downloader-0.4.0-macos-x86_64.tar.gz"
+      sha256 "2198c6e77c15f3f9ee5ec862229a5af92e8ac6501a9b0c527e9a7d9bc1d5d695"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/muzijin701/wechat-channels-downloader/releases/download/v0.3.0/wechat-channels-downloader-0.3.0-linux-x86_64.tar.gz"
-      sha256 "ba3da2a93a5e0256d61672a7448fb59d3c1d0f34acfd16e88b5820d3ee3eb5c8"
+      url "https://github.com/muzijin701/wechat-channels-downloader/releases/download/v0.4.0/wechat-channels-downloader-0.4.0-linux-x86_64.tar.gz"
+      sha256 "36706332db6309999e80eb4aedf968eb3b8c04f63e4393a011d04158625e3d44"
     end
   end
 
